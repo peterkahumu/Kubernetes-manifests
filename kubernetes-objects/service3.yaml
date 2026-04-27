@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      initContainers:
+      - name: start-then-stop
+        image: busybox:stable
+        command: ['sh', '-c', 'echo "hello there"']
+      containers:
+      - name: nginx
+        image: nginx:stable
+        ports:
+        - containerPort: 80
+          name: nginx-port
+
+
+--- 
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-expose-service
+  labels:
+    app: nginx-service
+spec:
+  selector:
+    app: nginx
+  ports:
+  - protocol: TCP
+    port: 8080
+    targetPort: nginx-port
+  type: NodePort

@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployment-attempt2
+  labels:
+    app: deployment2
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: nginx-attempt2
+  template:
+    metadata:
+      labels:
+        app: nginx-attempt2
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80

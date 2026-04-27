@@ -1,0 +1,35 @@
+Pods: smallest deployable units of computing in Kubernetes.
+Group of one/more containers, with shared storage and network resources, and a specification on how to run the containers.
+Init-containers: Run during pod startup.
+ephemeral containers: debugging a running Pod.
+
+Pods that run a single container: wrapper around a single container; pods used to manage the container rather than managing the containers directly.
+Pods that run multiple containers that need to work together: encapsulates an application composed of multiple co-related containers that are tightly coupled and need to share resources. These co-related containers from a single cohesive unit.
+
+Pods are mainly created using workload resources such as:
+1. Deployment
+2. StatefulSet
+3. DaemonSet
+For Pods that need to track state, use StatefulSet resource.
+
+Each pod is meant to run a single instance of a given application. 
+To scale horizontally (provide more overall resources by running multiple instances), you can use replication.
+Replicated pods are usually created and managed as a group by a workload resource and its controller.
+
+Controllers: control loops that continuously observe the state of the cluster, and make changes to move the current state of the cluster closer to the desired state defined in the object specification.
+
+Deployments
+- Provides declarative updates for Pods and ReplicaSets
+- manages a set of Pods to run an application workload, usually one that doesn't maintain state.
+- You describe a desired state in a Deployment, and the Deployment Controller changes the actual state to the desired state at a controlled rate.
+- You can define deployments to create new replica sets, or to remove existing deployments and adopt all their resources with new Deployments.
+
+Typical use cases for Deployments are:
+1. Create a deployment to roll out a ReplicaSet.
+2. Declare a new state of the Pods by updating the PodTemplateSpec of the Deployment. A new ReplicaSet is created, and the Deployment gradually scales it up while scaling down the old ReplicaSet, ensuring Pods are replaced at a controlled rate. Each new ReplicaSet updates the revision of  the Deployment.
+3. Rollback to an earlier Deployment Version if the current state of the Deployment is not stable. Each rollback update the revision of the Deployment.
+4. Scale up the Deployment to facilitate more load.
+5. Pause the rollout of a Deployment to apply multiple fixes to its PodTemplateSpec and the resume it to start a new rollout.
+5. Use the status of the Deployment an an indicator that a rollout has stuck.
+6. Clean up older ReplicaSets that you don't need anymore.
+

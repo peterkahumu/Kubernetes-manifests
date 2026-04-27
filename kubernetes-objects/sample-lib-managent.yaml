@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name : library-management
+  labels:
+    app: nginx
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: library-management
+  template:
+    metadata:
+      labels:
+        app: library-management
+    spec:
+      containers:
+      - name: frontend
+        image: nginx:stable
+        ports:
+        - containerPort: 80
+      - name: backend
+        image: redis:latest
+        ports:
+        - containerPort: 8000

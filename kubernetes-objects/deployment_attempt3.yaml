@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployment-attempt3
+  labels:
+    app: nginx-attempt3
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: nginx-attempt3
+  template:
+    metadata:
+      labels:
+        app: nginx-attempt3
+    spec:
+      initContainers:
+      - name: quiter-container
+        image: busybox:uclibc
+        command: ['sh', '-c', 'echo "hello there"']
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80

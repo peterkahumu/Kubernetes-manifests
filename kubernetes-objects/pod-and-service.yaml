@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ai-chatbot
+  labels:
+    pod: ai-chatbot
+spec:
+  initContainers:
+  - name: start-then-stop
+    image: busybox:latest
+    command: ['sh', '-c', 'echo hello there']
+  containers:
+  - name: ai-chatbot
+    image: ghcr.io/peterkahumu/ai_service:latest
+    ports:
+    - containerPort: 8000
+      name: ai-chatbot-port
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-chatbot-service
+  labels:
+    service: ai-chatbot-service
+spec:
+  selector:
+    pod: ai-chatbot
+  ports:
+  - protocol: TCP
+    port: 8000
+    targetPort: ai-chatbot-port
+  type: NodePort
